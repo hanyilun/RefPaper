@@ -1,3 +1,4 @@
+import { browserMode } from './runtime.js';
 import { errorMessage } from './error-messages.js';
 import { localizeShell, switchLanguage, t } from './i18n.js';
 import { createCanvas } from './canvas.js';
@@ -34,7 +35,24 @@ let pickTarget = null,
   opTail = Promise.resolve();
 localizeShell();
 installIcons();
+let browser = null;
+if (browserMode) {
+  try {
+    const { openBrowserStore } = await import('./browser-store.js');
+    browser = await openBrowserStore();
+  } catch (error) {
+    const status = $('sync-alert');
+    status.hidden = false;
+    status.dataset.state = 'error';
+    status.textContent = new URL(location.href).searchParams.has('demo')
+      ? t('示例载入失败。请检查网络和网站存储权限，再刷新页面。', 'Could not load the example. Check the network and site storage, then reload.')
+      : t('无法打开画板。请允许浏览器保存网站数据，再刷新页面。',
+      'Cannot open the board. Allow site storage in this browser and reload.');
+    throw error;
+  }
+}
 const settings = bindBoardSettings({
+  browser,
   fields: { name: $('field-board-name'), goal: $('field-goal'), direction: $('field-direction'), constraints: $('field-constraints') },
   write: patch => mutate('settings.patch', { patch }),
   changed: () => {
@@ -60,7 +78,7 @@ function syncStatus() {
       ? t('正在导入图片…', 'Importing images…')
       : busy
         ? t('保存中', 'Saving…')
-        : t('已保存到本机', 'Saved locally'));
+        : browser ? t('已保存到此浏览器', 'Saved in this browser') : t('已保存到本机', 'Saved locally'));
   // Keep routine saves in the board picker. Imports and failures stay visible on the desk.
   const notice = $('sync-alert');
   notice.hidden = el.dataset.state !== 'error' && !pendingImports.size;
@@ -69,11 +87,12 @@ function syncStatus() {
   if (notice.textContent !== message) notice.textContent = message;
 }
 async function jsonRequest(url, options = {}) {
+  if (browser) return browser.request(url);
   const res = await fetch(url, options);
   if (!res.ok) throw new Error(errorMessage((await res.json().catch(() => ({}))).error) || t('请求失败，请重试。', 'Request failed. Try again.'));
   return res.json();
 }
-const post = (url, payload) =>
+const post = (url, payload) => browser ? browser.request(url, payload) :
   jsonRequest(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -87,6 +106,7 @@ function accept(next) {
   catalog.render(board);
   if (firstLoad) desk.layout();
   canvas.render(board);
+  if (firstLoad && browser?.example) canvas.fit();
   $('light-table').disabled = !board.cards.length;
   $('proof-mode').disabled = !board.cards.length && !board.annotations?.some(note => note.adopted);
   if (firstLoad && location.hash) setMode(routeMode());
@@ -221,10 +241,12 @@ const editObject = safe(async (kind, id, mode, anchor) => {
   if (target) objectEditor.open({ kind, id, mode, anchor: target });
 });
 const desk = installDesk({
+  boardKey: browser ? 'browser:' + browser.id : null,
   onLayout: () => canvas?.recenterInitial?.(),
   beforeDrag() { closeTagDrawer(); objectEditor.close(); $('context-menu').hidden = true; },
 });
 canvas = createCanvas({
+  browser,
   getWorkspace: desk.workspace,
   viewport: $('viewport'),
   mutate,
@@ -517,16 +539,13 @@ async function flushBoard() {
   }
 }
 
-installBoardPicker({ jsonRequest, post, notify, flush: flushBoard });
+installBoardPicker({ browser, jsonRequest, post, notify, flush: flushBoard });
 $('language').onclick = safe(async () => {
   await flushBoard();
   switchLanguage();
 });
 $('export-board').onclick = safe(async () => {
-  await settings.flush();
-  await canvas.flushGroupNames();
-  await catalog.flush();
-  await opTail;
+  await flushBoard();
   const [{ exportBoardDialog }, snapshot] = await Promise.all([
     import('./export-board.js'),
     jsonRequest('api/board', { cache: 'no-store' }),
@@ -649,18 +668,24 @@ document.addEventListener('keydown', (e) => {
     opTail.then(() => removeItems(selectedItems())).catch(notify);
   }
 });
-const events = new EventSource('api/events');
-events.onopen = () => {
+if (browser) {
   connected = true;
+  browser.subscribe(refresh);
   syncStatus();
-  settings.flush().catch(notify);
-  canvas.flushGroupNames().catch(notify);
-};
-events.onerror = () => {
-  connected = false;
-  syncStatus();
-};
-events.addEventListener('revision', (e) => {
-  if (!board || Number(e.data) > board.revision) refresh();
-});
+} else {
+  const events = new EventSource('api/events');
+  events.onopen = () => {
+    connected = true;
+    syncStatus();
+    settings.flush().catch(notify);
+    canvas.flushGroupNames().catch(notify);
+  };
+  events.onerror = () => {
+    connected = false;
+    syncStatus();
+  };
+  events.addEventListener('revision', (e) => {
+    if (!board || Number(e.data) > board.revision) refresh();
+  });
+}
 refresh();

@@ -1,4 +1,6 @@
-export function bindBoardSettings({ fields, write, changed, onError }) {
+import { saveOnExit } from './runtime.js';
+
+export function bindBoardSettings({ browser, fields, write, changed, onError }) {
   const draft = new Map();
   const composing = new Set();
   let timer, saving, failed = false;
@@ -62,8 +64,7 @@ export function bindBoardSettings({ fields, write, changed, onError }) {
   }
   window.addEventListener('pagehide', () => {
     if (!draft.size) return;
-    const data = JSON.stringify({ type: 'settings.patch', patch: Object.fromEntries(draft) });
-    navigator.sendBeacon('api/op', new Blob([data], {type: 'application/json'}));
+    saveOnExit({ type: 'settings.patch', patch: Object.fromEntries(draft) }, browser);
   });
   return { render, flush, get dirty() { return draft.size > 0; }, get failed() { return failed; } };
 }

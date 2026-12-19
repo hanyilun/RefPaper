@@ -1,10 +1,10 @@
-import { cardFooterHeight, cardFrameLeft, cardFrameWidth, cardMarkLayout, tagPanelMetrics, POOL_PADDING } from './public/pool-layout.mjs';
+import { cardFooterHeight, cardFrameLeft, cardFrameWidth, cardMarkLayout, modelMetrics, tagPanelMetrics, POOL_PADDING } from './pool-layout.mjs';
 
 // Leave one line of breathing space for the first choices. It is not part
 // of the hit area and does not change the position of manually placed prints.
 function slotHeight(card) {
-  const extra = cardMarkLayout(card).height ? 0 : tagPanelMetrics.rowHeight + tagPanelMetrics.bottom;
-  return card.h + cardFooterHeight(card) + extra;
+  const extra = cardMarkLayout(card, modelMetrics).height ? 0 : tagPanelMetrics.rowHeight + tagPanelMetrics.bottom;
+  return card.h + cardFooterHeight(card, modelMetrics) + extra;
 }
 
 // Try available space in reading order. When a row is full, another slot can

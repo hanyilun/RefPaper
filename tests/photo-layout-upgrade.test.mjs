@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { initialPhotoSize, resizePhotoFromCorner } from '../public/photo-size.mjs';
 import { cardFooterHeight, cardFrameLeft, cardFrameWidth, fitPool } from '../public/pool-layout.mjs';
-import { upgradeDefaultPhotos } from '../photo-layout-upgrade.mjs';
+import { upgradeDefaultPhotos } from '../public/photo-layout-upgrade.mjs';
 
 const portrait = { id: 'source', width: 1000, height: 1500 };
 const landscape = { id: 'wide', width: 3000, height: 1500 };

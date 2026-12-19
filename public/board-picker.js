@@ -1,12 +1,12 @@
 import { errorMessage } from './error-messages.js';
 import { boardURL, language, t } from './i18n.js';
 
-export function installBoardPicker({ jsonRequest, post, flush, notify }) {
+export function installBoardPicker({ jsonRequest, post, flush, notify, browser = null }) {
   const $ = id => document.getElementById(id);
   const dialog = $('boards-dialog');
   const status = $('board-picker-status');
   const list = $('recent-boards');
-  const currentId = location.pathname.split('/')[1] === 'b' ? location.pathname.split('/')[2] : 'default';
+  const currentId = browser?.id ?? (location.pathname.split('/')[1] === 'b' ? location.pathname.split('/')[2] : 'default');
   let busy = false;
   let activation = null;
 
@@ -84,7 +84,8 @@ export function installBoardPicker({ jsonRequest, post, flush, notify }) {
         return;
       }
       report(t('正在打开画板…', 'Opening board…'));
-      location.assign(boardURL(id));
+      if (browser) location.reload();
+      else location.assign(boardURL(id));
       leaving = true;
     } catch (error) {
       report(error.message, true);
@@ -99,18 +100,54 @@ export function installBoardPicker({ jsonRequest, post, flush, notify }) {
     event.preventDefault();
     switchBoard('/api/boards', { name: $('new-board-name').value.trim() });
   };
-  $('open-board-form').onsubmit = event => {
-    event.preventDefault();
-    switchBoard('/api/boards/open', { path: $('archive-path').value.trim() });
-  };
-  $('browse-board').onclick = () => switchBoard('/api/boards/open', {}, true);
+  const archive = $('open-board-form');
+  if (browser) {
+    archive.innerHTML = `
+      <div class="archive-row-head">
+        <h3>${t('仅存于此浏览器', 'This browser only')}</h3>
+        <button type="submit" class="subtle-btn" id="backup-board" aria-describedby="backup-hint">
+          ${t('下载画板存档 ZIP', 'Back up board (ZIP)')}
+        </button>
+      </div>
+      <p id="backup-hint">${t(
+        '清除网站数据会删除这些画板。存档包含当前画板和资料库的所有原图。解压后，用本地版打开 board.json 即可继续编辑。',
+        'Clearing site data deletes these boards. The ZIP includes this board and all originals in its library. Unzip it and open board.json in the local app to keep editing.'
+      )}</p>`;
+    archive.onsubmit = async event => {
+      event.preventDefault();
+      if (busy) return;
+      setBusy(true);
+      report(t('正在打包画板和原图…', 'Preparing board and originals…'));
+      try {
+        await activation;
+        await flush();
+        const [{ board, entries }, { makeZip }, { download }] = await Promise.all([
+          browser.backup(), import('./zip.js'), import('./export-board.js'),
+        ]);
+        const title = Array.from(board.settings.name).slice(0, 56).join('')
+          .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().replace(/[. ]+$/, '');
+        download(await makeZip(entries), 'RefPaper' + (title ? '-' + title : '') + '.zip');
+        report(t('画板存档已开始下载。', 'Board download started.'));
+      } catch (error) {
+        report(errorMessage(error.message), true);
+      } finally {
+        setBusy(false);
+      }
+    };
+  } else {
+    archive.onsubmit = event => {
+      event.preventDefault();
+      switchBoard('/api/boards/open', { path: $('archive-path').value.trim() });
+    };
+    $('browse-board').onclick = () => switchBoard('/api/boards/open', {}, true);
+  }
   list.onclick = event => {
     const row = event.target.closest('[data-board-id]');
     if (row) switchBoard('/api/boards/open', { id: row.dataset.boardId });
   };
 
-  // The CLI follows the board the user returns to. Every board operation itself
-  // uses its tab's URL, including delayed writes from a previously focused tab.
+  // The CLI or the browser's last-opened record follows the active tab.
+  // Pending writes keep their tab's own board as the target.
   function activateVisibleBoard() {
     if (busy || activation || document.hidden || !document.hasFocus()) return;
     activation = post('/api/boards/open', { id: currentId }).catch(notify).finally(() => { activation = null; });

@@ -2,13 +2,13 @@ import { aspectLabel, canonicalLabel, cardObservationTags, groupedAspects, objec
 import { notesForGroup } from './group-notes.mjs';
 import { isEnglish } from './i18n.js';
 
-// CLI language preferences must never change saved positions or dimensions.
 const localized = isEnglish && typeof document !== 'undefined';
-function tagWidth(aspect) {
-  if (!localized) return textWidth(canonicalLabel(aspect), 12);
-  // Allow for serifs and wider Latin capitals at the small type size.
-  return textWidth(aspectLabel(aspect), 13.5) + 3;
-}
+// Both storage adapters use the same metrics, regardless of the UI language.
+export const modelMetrics = Object.freeze({ label: 38, tagWidth: aspect => textWidth(canonicalLabel(aspect), 12) });
+// Allow for serifs and wider Latin capitals in the English reader.
+const displayMetrics = localized
+  ? { label: 58, tagWidth: aspect => textWidth(aspectLabel(aspect), 13.5) + 3 }
+  : modelMetrics;
 
 export const POOL_HEADER = 86;
 export const POOL_PADDING = 16;
@@ -30,14 +30,14 @@ export function poolTagPanelWidth(width) {
 
 // CSS grid places buttons in source order. Use board-space width on both sides
 // so camera zoom, browser rounding and font loading cannot change the row count.
-export function aspectGridLayout(aspects, width) {
+export function aspectGridLayout(aspects, width, metrics = displayMetrics) {
   const m = tagPanelMetrics;
   const inner = Math.max(1, Math.min(width, m.maxWidth) - 2 * m.inset);
   const columns = Math.min(5, Math.max(3, Math.floor((inner + m.columnGap) / 80)));
   const track = (inner + m.columnGap) / columns;
   let used = 0, rows = 0;
   const spans = aspects.map(aspect => {
-    const word = Math.ceil(tagWidth(aspect)) + 4;
+    const word = Math.ceil(metrics.tagWidth(aspect)) + 4;
     const span = Math.min(columns, Math.ceil((word + m.columnGap) / track));
     if (!rows || used + span > columns) {
       rows++;
@@ -49,20 +49,20 @@ export function aspectGridLayout(aspects, width) {
   return { columns, rows, spans, free: columns - used };
 }
 
-// The selector has a margin for category names. Use the same explicit line
-// breaks in the browser and the store. Closed cards keep their plain grid.
-export function tagPanelLayout(tags, width, vocabulary) {
+// The selector has a margin for category names. Fit the same explicit lines
+// that the selector draws. Closed cards keep their plain grid.
+export function tagPanelLayout(tags, width, vocabulary, metrics = displayMetrics) {
   const groups = groupedAspects(objectAspects(tags, vocabulary));
   const m = tagPanelMetrics;
   const inner = Math.min(width, m.maxWidth) - 2 * m.inset;
-  const gap = 16, label = localized ? 58 : 38, space = 9;
+  const gap = 16, label = metrics.label, space = 9;
   function flow(columns) {
     const limit = Math.max(1, Math.floor((inner - gap * (columns - 1)) / columns) - label);
     return groups.map(group => {
       const lines = [[]];
       let remaining = limit;
       for (const aspect of group.aspects) {
-        const length = Math.min(limit, Math.ceil(tagWidth(aspect)) + 6);
+        const length = Math.min(limit, Math.ceil(metrics.tagWidth(aspect)) + 6);
         if (length > remaining) {
           lines.push([]);
           remaining = limit;
@@ -93,8 +93,8 @@ export function tagPanelLayout(tags, width, vocabulary) {
   return { columns, rows, gap, label, space, height: tagPanelHeightForRows(rows || 1) };
 }
 
-export function tagPanelHeight(tags, width, vocabulary) {
-  return tagPanelLayout(tags, width, vocabulary).height;
+export function tagPanelHeight(tags, width, vocabulary, metrics) {
+  return tagPanelLayout(tags, width, vocabulary, metrics).height;
 }
 
 export function tagPanelHeightForRows(rows) {
@@ -105,12 +105,12 @@ export function tagPanelHeightForRows(rows) {
 
 // A narrow sheet stacks the caption over the marks. Large collages keep
 // a readable line length, even when the paper is several screens across.
-export function poolFooterLayout(pool, width = pool.w, notes = [], vocabulary) {
+export function poolFooterLayout(pool, width = pool.w, notes = [], vocabulary, metrics) {
   const split = width >= splitAt;
   const tags = poolTagPanelWidth(width);
   const gap = split ? 28 : 10;
   const description = Math.min(600, width - 2 * POOL_PADDING - (split ? tags + gap : 0));
-  const tagHeight = POOL_TAG_HEADING + tagPanelHeight(pool.referenceTags ?? {}, tags, vocabulary);
+  const tagHeight = POOL_TAG_HEADING + tagPanelHeight(pool.referenceTags ?? {}, tags, vocabulary, metrics);
   const textSpace = Math.max(1, description - 30);
   let body = 0;
   for (const note of notes) {
@@ -123,8 +123,8 @@ export function poolFooterLayout(pool, width = pool.w, notes = [], vocabulary) {
   const height = (split ? Math.max(noteHeight, tagHeight) : noteHeight + gap + tagHeight) + POOL_TAG_BOTTOM;
   return { height, description, tags, gap, split, noteHeight };
 }
-export function poolFooterHeight(pool, width = pool.w, notes = [], vocabulary) {
-  return poolFooterLayout(pool, width, notes, vocabulary).height;
+export function poolFooterHeight(pool, width = pool.w, notes = [], vocabulary, metrics) {
+  return poolFooterLayout(pool, width, notes, vocabulary, metrics).height;
 }
 
 const MAX_FOOTER_HEIGHT = 82;
@@ -157,18 +157,18 @@ export function noteHeight(card) {
 
 // Only marks made on this particular print occupy permanent paper. The full
 // chooser floats in screen space and never participates in fitting or hit tests.
-export function cardMarkLayout(card) {
+export function cardMarkLayout(card, metrics) {
   const aspects = (card.decisions ?? [])
     .filter(({ mode }) => mode === 'take' || mode === 'avoid')
     .map(({ aspect }) => aspect);
-  const { rows, columns, spans } = aspectGridLayout(aspects, cardFrameWidth(card));
+  const { rows, columns, spans } = aspectGridLayout(aspects, cardFrameWidth(card), metrics);
   const m = tagPanelMetrics;
   const height = rows ? rows * m.rowHeight + (rows - 1) * m.rowGap + m.bottom : 0;
   return { aspects, columns, spans, height };
 }
 
-export function cardFooterHeight(card) {
-  return CARD_CAPTION + cardMarkLayout(card).height + noteHeight(card);
+export function cardFooterHeight(card, metrics) {
+  return CARD_CAPTION + cardMarkLayout(card, metrics).height + noteHeight(card);
 }
 
 export function manualFrame(pool) {
@@ -178,7 +178,7 @@ export function manualFrame(pool) {
 // base is the last manually sized frame. Auto-expansion never moves that anchor.
 // Card geometry in the result is rebased to the fitted pool so the artwork stays
 // in the same world-space position when a left or top edge moves.
-export function fitPool(pool, cards, notes = [], vocabulary) {
+export function fitPool(pool, cards, notes = [], vocabulary, metrics) {
   const base = manualFrame(pool);
   let left = base.x, top = base.y, right = left + Math.max(250, base.w);
   let contentBottom = top + POOL_HEADER + 52;
@@ -187,12 +187,12 @@ export function fitPool(pool, cards, notes = [], vocabulary) {
     left = Math.min(left, x - POOL_PADDING);
     top = Math.min(top, y - POOL_PADDING);
     right = Math.max(right, x + cardFrameWidth(card) + POOL_PADDING);
-    contentBottom = Math.max(contentBottom, y + POOL_HEADER + card.h + cardFooterHeight(card) + POOL_PADDING);
+    contentBottom = Math.max(contentBottom, y + POOL_HEADER + card.h + cardFooterHeight(card, metrics) + POOL_PADDING);
   }
   // Reserve a separate footer after fitting the collage. Its rows depend on the
   // final width, while every card stays anchored to the original header.
   const width = right - left;
-  const bottom = Math.max(base.y + base.h, contentBottom + poolFooterHeight(pool, width, notes, vocabulary) + 2);
+  const bottom = Math.max(base.y + base.h, contentBottom + poolFooterHeight(pool, width, notes, vocabulary, metrics) + 2);
   const dx = pool.x - left, dy = pool.y - top;
   return {
     pool: { ...pool, base, x: left, y: top, w: width, h: bottom - top },

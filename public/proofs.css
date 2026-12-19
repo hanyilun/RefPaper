@@ -63,7 +63,7 @@
 }
 .proof.is-selected .proof-photo::after {
   border: 0; border-radius: 0; inset: -7px -6px; transform: rotate(-.35deg);
-  background: url('/selected-print.svg') center/100% 100% no-repeat;
+  background: url('./selected-print.svg') center/100% 100% no-repeat;
 }
 .proof-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 5px; }
 .proof-number {

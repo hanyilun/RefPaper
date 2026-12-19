@@ -1,0 +1,261 @@
+{
+  "revision": 0,
+  "photoSizingVersion": 2,
+  "settings": {
+    "name": "Night Shift",
+    "goal": "A poster for a jazz weekend.",
+    "direction": "Make the rhythm visible.",
+    "constraints": "Two inks on warm paper."
+  },
+  "pools": [
+    {
+      "id": "root",
+      "parentId": null,
+      "title": "Rhythm in print",
+      "x": 0,
+      "y": -3,
+      "w": 545,
+      "h": 721,
+      "base": {
+        "x": 0,
+        "y": 0,
+        "w": 545,
+        "h": 718
+      },
+      "referenceTags": {
+        "decisions": [
+          {
+            "aspect": "图形语言",
+            "mode": "take"
+          },
+          {
+            "aspect": "媒介语言",
+            "mode": "take"
+          }
+        ],
+        "customAspects": []
+      }
+    },
+    {
+      "id": "pool-853b26c8-d839-4970-8c8e-1767ef832117",
+      "parentId": "root",
+      "title": "Type",
+      "x": -629,
+      "y": 363,
+      "w": 536.47,
+      "h": 634.12,
+      "base": {
+        "x": -629,
+        "y": 363,
+        "w": 440,
+        "h": 398
+      },
+      "referenceTags": {
+        "decisions": [
+          {
+            "aspect": "字体语言",
+            "mode": "take"
+          }
+        ],
+        "customAspects": []
+      }
+    },
+    {
+      "id": "pool-2b50cad9-cc6c-4a40-b50e-6bdf06ab9899",
+      "parentId": "root",
+      "title": "Patterns",
+      "x": 640,
+      "y": 307,
+      "w": 536.5899999999999,
+      "h": 659.29,
+      "base": {
+        "x": 640,
+        "y": 307,
+        "w": 440,
+        "h": 398
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-0",
+      "poolId": "root",
+      "assetId": "472549584f74fcaa6e74578a7958c4c721e8e51fa08602d8d25a01412a0b97fe",
+      "x": 27,
+      "y": 23,
+      "w": 240,
+      "h": 300,
+      "z": 1,
+      "tags": [],
+      "notes": [],
+      "decisions": [
+        {
+          "aspect": "构图",
+          "mode": "take"
+        },
+        {
+          "aspect": "配色",
+          "mode": "avoid"
+        }
+      ]
+    },
+    {
+      "id": "card-1",
+      "poolId": "root",
+      "assetId": "1da4fa72c382147eb1b3bbadc6cad56ea5d6c2c0da3a808cfbd2469f9ea585e0",
+      "x": 286,
+      "y": 16,
+      "w": 240,
+      "h": 300,
+      "z": 2,
+      "tags": [],
+      "notes": [],
+      "decisions": [
+        {
+          "aspect": "节奏与重复",
+          "mode": "take"
+        }
+      ]
+    },
+    {
+      "id": "card-dd83d603-4f8c-462d-9850-cdae30433ec3",
+      "poolId": "pool-853b26c8-d839-4970-8c8e-1767ef832117",
+      "assetId": "ce1a348959b4f4607f4ad8af3a86c0acc68060f8345903a9eb85380a311993c3",
+      "x": 21.649999999999977,
+      "y": 17.180000000000007,
+      "w": 240,
+      "h": 300,
+      "z": 1,
+      "tags": [],
+      "notes": []
+    },
+    {
+      "id": "card-4127e3ca-42ad-4361-be8d-ab4d6d1780ca",
+      "poolId": "pool-853b26c8-d839-4970-8c8e-1767ef832117",
+      "assetId": "0842add107a2c8d10900ccc97742284ce8a17581ea89aac9da6446c92c33ca0b",
+      "x": 280.47,
+      "y": 20.120000000000005,
+      "w": 240,
+      "h": 300,
+      "z": 2,
+      "tags": [],
+      "notes": []
+    },
+    {
+      "id": "card-6845284f-a33d-42ab-8ff3-5a1c5fc83baa",
+      "poolId": "pool-2b50cad9-cc6c-4a40-b50e-6bdf06ab9899",
+      "assetId": "6ef93f245abfabd04246d924388786d21569fc1fa9392eb699002053c78c3459",
+      "x": 280.5899999999999,
+      "y": 20.24000000000001,
+      "w": 240,
+      "h": 300,
+      "z": 1,
+      "tags": [],
+      "notes": []
+    },
+    {
+      "id": "card-f433f4a6-3ea6-4fd7-a05c-696ba5b43e29",
+      "poolId": "pool-2b50cad9-cc6c-4a40-b50e-6bdf06ab9899",
+      "assetId": "4cc8781a233e565b8ffb459a2342e2ccf4bcb940a00bbd55bf86ec2ad037a292",
+      "x": 21.75999999999999,
+      "y": 17.29000000000002,
+      "w": 240,
+      "h": 300,
+      "z": 2,
+      "tags": [],
+      "notes": [],
+      "decisions": [
+        {
+          "aspect": "节奏与重复",
+          "mode": "take"
+        },
+        {
+          "aspect": "配色",
+          "mode": "avoid"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "6ef93f245abfabd04246d924388786d21569fc1fa9392eb699002053c78c3459",
+      "name": "Bloom",
+      "width": 960,
+      "height": 1200,
+      "url": "/assets/6ef93f245abfabd04246d924388786d21569fc1fa9392eb699002053c78c3459.jpg",
+      "source": ""
+    },
+    {
+      "id": "0842add107a2c8d10900ccc97742284ce8a17581ea89aac9da6446c92c33ca0b",
+      "name": "Sync",
+      "width": 960,
+      "height": 1200,
+      "url": "/assets/0842add107a2c8d10900ccc97742284ce8a17581ea89aac9da6446c92c33ca0b.jpg",
+      "source": ""
+    },
+    {
+      "id": "4cc8781a233e565b8ffb459a2342e2ccf4bcb940a00bbd55bf86ec2ad037a292",
+      "name": "Pulse",
+      "width": 960,
+      "height": 1200,
+      "url": "/assets/4cc8781a233e565b8ffb459a2342e2ccf4bcb940a00bbd55bf86ec2ad037a292.jpg",
+      "source": ""
+    },
+    {
+      "id": "ce1a348959b4f4607f4ad8af3a86c0acc68060f8345903a9eb85380a311993c3",
+      "name": "Tempo",
+      "width": 960,
+      "height": 1200,
+      "url": "/assets/ce1a348959b4f4607f4ad8af3a86c0acc68060f8345903a9eb85380a311993c3.jpg",
+      "source": ""
+    },
+    {
+      "id": "1da4fa72c382147eb1b3bbadc6cad56ea5d6c2c0da3a808cfbd2469f9ea585e0",
+      "name": "Tidal",
+      "width": 960,
+      "height": 1200,
+      "url": "/assets/1da4fa72c382147eb1b3bbadc6cad56ea5d6c2c0da3a808cfbd2469f9ea585e0.jpg",
+      "source": ""
+    },
+    {
+      "id": "472549584f74fcaa6e74578a7958c4c721e8e51fa08602d8d25a01412a0b97fe",
+      "name": "Fugue",
+      "width": 960,
+      "height": 1200,
+      "url": "/assets/472549584f74fcaa6e74578a7958c4c721e8e51fa08602d8d25a01412a0b97fe.jpg",
+      "source": ""
+    }
+  ],
+  "annotations": [
+    {
+      "id": "46a528ab-d1f7-462e-ace4-adf2cbf6c37a",
+      "text": "Start with one bold shape. Let the smaller marks carry the beat.",
+      "adopted": true,
+      "cardIds": [
+        "card-0",
+        "card-1"
+      ],
+      "poolId": "root"
+    }
+  ],
+  "selection": null,
+  "selectionItems": [],
+  "viewport": null,
+  "vocabulary": {
+    "contexts": [
+      "平面设计"
+    ],
+    "favorites": [
+      "构图",
+      "版式",
+      "节奏与重复",
+      "配色",
+      "材料与物性",
+      "字体语言",
+      "文字编排",
+      "图形语言",
+      "媒介语言"
+    ],
+    "custom": []
+  }
+}

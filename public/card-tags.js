@@ -18,7 +18,7 @@ function updateMark(chip, mode) {
   mark.setAttribute('aria-hidden', 'true');
   mark.setAttribute('focusable', 'false');
   const stroke = document.createElementNS(svgNamespace, 'use');
-  stroke.setAttribute('href', '/decision-ink.svg#' + mode);
+  stroke.setAttribute('href', './decision-ink.svg#' + mode);
   mark.append(stroke);
   chip.firstElementChild.append(mark);
   if (changed && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {

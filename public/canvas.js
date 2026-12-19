@@ -1,3 +1,4 @@
+import { saveOnExit } from './runtime.js';
 import { t } from './i18n.js';
 import { cardFooterHeight, cardFrameLeft, cardFrameWidth, fitPool, layoutForDisplay, noteHeight, poolFooterLayout,
   POOL_HEADER as HEADER, POOL_PADDING, POOL_TAG_HEADING, POOL_TAG_BOTTOM } from './pool-layout.mjs';
@@ -69,7 +70,7 @@ function place(el, x, y) { el.style.transform = 'translate(' + x + 'px,' + y + '
 function size(el, w, h) { el.style.width = w + 'px'; el.style.height = h + 'px'; }
 function newId() { return 'pool-' + crypto.randomUUID(); }
 
-export function createCanvas({ viewport, getWorkspace, mutate, onSelect, onSelectMany, onFiles, onError, onView, onRemovePool, onCardMenu, onEdit, onSaveState, onDescribe, onAddAspect }) {
+export function createCanvas({ browser, viewport, getWorkspace, mutate, onSelect, onSelectMany, onFiles, onError, onView, onRemovePool, onCardMenu, onEdit, onSaveState, onDescribe, onAddAspect }) {
   let board = null;
   let labels = new Map();
   let camera = { x: 0, y: 0, zoom: 1 };
@@ -175,8 +176,7 @@ export function createCanvas({ viewport, getWorkspace, mutate, onSelect, onSelec
     if (!viewTimer) return;
     clearTimeout(viewTimer);
     viewTimer = undefined;
-    const data = JSON.stringify({ type: 'viewport.set', ...cameraFields() });
-    navigator.sendBeacon('api/op', new Blob([data], { type: 'application/json' }));
+    saveOnExit({ type: 'viewport.set', ...cameraFields() }, browser);
   }, opts);
   function selectItems(items) {
     const current = selection();
@@ -872,8 +872,7 @@ export function createCanvas({ viewport, getWorkspace, mutate, onSelect, onSelec
   window.addEventListener('pagehide', () => {
     for (const [id, view] of poolViews) {
       if (view.heading.draft === undefined) continue;
-      const data = JSON.stringify({ type: 'pool.patch', id, patch: { title: view.heading.draft } });
-      navigator.sendBeacon('api/op', new Blob([data], { type: 'application/json' }));
+      saveOnExit({ type: 'pool.patch', id, patch: { title: view.heading.draft } }, browser);
     }
   }, opts);
   return { render, zoomBy, fit, resetView, recenterInitial, centerOn, showCard, showGroup, showDescription, togglePrint, newChild, getDropTarget, pointForPool, getAnchor, flushCamera, flushGroupNames,

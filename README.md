@@ -2,11 +2,21 @@
 
 English / [简体中文](README.zh-CN.md)
 
+**[Open RefPaper](https://hanyilun.github.io/RefPaper/)** · [Try the editable example](https://hanyilun.github.io/RefPaper/?demo=night-shift) · [Watch the 47-second tour](https://hanyilun.github.io/RefPaper/tour.mp4) · [Read the finished brief](https://hanyilun.github.io/RefPaper/brief.html)
+
 You might love the rhythm of a poster and want nothing to do with its colors. RefPaper lets you circle **Rhythm**, cross out **Palette**, and hand those choices to a collaborator or an AI alongside the original images.
 
-![A jazz poster joins a reference group. Rhythm is circled, Palette is crossed out, and the group opens in Proofs.](docs/demo.gif)
+[![Two branches grow from a jazz poster study. The designer groups references, marks choices, compares proofs and exports a brief.](docs/demo.gif)](https://hanyilun.github.io/RefPaper/tour.mp4)
 
 [View the still image](docs/preview.png) · [Download ZIP](https://github.com/hanyilun/RefPaper/archive/refs/heads/main.zip)
+
+## Try it in your browser
+
+[Open the board](https://hanyilun.github.io/RefPaper/) on a desktop browser. No installation or sign-in is needed. [Night Shift](https://hanyilun.github.io/RefPaper/?demo=night-shift) gives you your own editable copy of the three linked reference groups in the tour. Open that link again to revisit your changes.
+
+Boards and images stay in this browser profile. Sharing the link gives other people their own workspace. Use **Export brief** to show them your work. Before clearing site data, choose **Boards → Back up board (ZIP)** for each board you want to keep. To continue editing on desktop, extract the ZIP and open its `board.json` in the local version.
+
+The browser can import files, pasted images and web images that permit cross-origin access. If a site blocks a drop, copy the image and paste it. The local version adds folder-based archives, the agent CLI and a local downloader for supported web references.
 
 ## Start locally
 
@@ -67,6 +77,8 @@ node moodboard.mjs labels "Visual hierarchy" --context "Digital product"
 The server listens on loopback. Loading a web reference contacts the source website. Local boards and exported briefs are excluded from Git by default.
 
 Set both `MDB_DATA_DIR` and `MDB_PORT` to run a separate instance. Run `npm test` to execute the Node test suite.
+
+To build the static version, run `npm run build:web` from a clean checkout. Serve `dist/` over HTTPS or localhost. The build includes the tour and regenerates its HTML brief from the six bundled posters.
 
 ## License
 

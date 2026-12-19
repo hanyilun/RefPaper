@@ -1,3 +1,4 @@
+import { browserMode } from './runtime.js';
 import { errorMessage } from './error-messages.js';
 import { t } from './i18n.js';
 import { isPinterestImageUrl, isPinterestShortUrl, pinterestPinId } from './pinterest-url.js';
@@ -188,6 +189,7 @@ async function dimensions(blob) {
 }
 async function imageData(blob) {
   if (blob.size > 32 * 1024 * 1024) throw new Error(t('单张图片需要小于 32 MB。', 'Choose an image under 32 MB.'));
+  if (browserMode) return { blob, ...await dimensions(blob) };
   const [dataUrl, size] = await Promise.all([asDataURL(blob), dimensions(blob)]);
   return { dataUrl, ...size };
 }
@@ -209,7 +211,9 @@ export async function importWeb(url, name, post, fallbackUrls = [], fallbackFile
     const embedded = source.protocol === 'data:';
     let data, title;
     try {
-      const res = embedded ? await fetch(candidate) : await fetch('api/fetch-image', {
+      const res = embedded ? await fetch(candidate) : browserMode
+        ? await fetch(candidate, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000) })
+        : await fetch('api/fetch-image', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: candidate }),
       });
       data = await imageData(await responseBlob(res));
@@ -228,5 +232,9 @@ export async function importWeb(url, name, post, fallbackUrls = [], fallbackFile
     return post('api/assets', { name: title, source: embedded ? '' : candidate, ...data });
   }
   if (fallbackFile) return importBlob(fallbackFile, cleanPinterestTitle(name), url, post);
+  if (browserMode) throw new Error(t(
+    '此网站不允许直接读取图片。请在原网页复制图片，然后在画板里粘贴。',
+    'The browser could not read this image. Copy the image on the original site and paste it here.'
+  ));
   throw lastError;
 }

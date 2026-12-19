@@ -1,12 +1,12 @@
-import { cardFooterHeight, cardFrameLeft, cardFrameWidth } from './public/pool-layout.mjs';
-import { hasLegacyPhotoSize, initialPhotoSize } from './public/photo-size.mjs';
+import { cardFooterHeight, cardFrameLeft, cardFrameWidth, modelMetrics } from './pool-layout.mjs';
+import { hasLegacyPhotoSize, initialPhotoSize } from './photo-size.mjs';
 
 export const PHOTO_SIZING_VERSION = 2;
 
 function bounds(card) {
   const left = cardFrameLeft(card);
   return { left, right: left + cardFrameWidth(card), top: card.y,
-    bottom: card.y + card.h + cardFooterHeight(card) };
+    bottom: card.y + card.h + cardFooterHeight(card, modelMetrics) };
 }
 
 // A negative distance means the two frames overlap in both dimensions.

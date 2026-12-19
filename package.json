@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node moodboard.mjs open",
     "serve": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "build:web": "node scripts/build-web.mjs"
   },
   "repository": "github:hanyilun/RefPaper"
 }

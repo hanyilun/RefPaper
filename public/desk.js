@@ -43,7 +43,7 @@ export function placePaper(width, height, paper, pos, margin) {
   };
 }
 
-export function installDesk({ beforeDrag, onLayout }) {
+export function installDesk({ boardKey, beforeDrag, onLayout }) {
   const $ = id => document.getElementById(id);
   const frame = $('viewport').parentElement;
   const brief = $('brief-paper'), library = $('library-paper');
@@ -61,7 +61,7 @@ export function installDesk({ beforeDrag, onLayout }) {
     try { localStorage.setItem(key,JSON.stringify(memory)); } catch { /* Session-only in a private window. */ }
   }
   function readLayout() {
-    key = 'mdb.desk.1:' + location.pathname + (compact ? ':small' : ':wide');
+    key = 'mdb.desk.1:' + (boardKey || location.pathname) + (compact ? ':small' : ':wide');
     let data;
     try { data = JSON.parse(localStorage.getItem(key)); } catch { /* Use the paper margins. */ }
     memory = {};

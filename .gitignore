@@ -1,6 +1,7 @@
 # Local boards, originals, exports and failed-save recovery files
 /data/
 /exports/
+/dist/
 *.html
 *.zip
 /assets/

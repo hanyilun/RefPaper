@@ -95,7 +95,7 @@
 .mdb-card.is-selected::after, .mdb-card:focus-visible::after {
   inset: -10px -8px;
   z-index: 3;
-  background: url('/selected-print.svg') center/100% 100% no-repeat;
+  background: url('./selected-print.svg') center/100% 100% no-repeat;
 }
 .mdb-pool.is-drop { outline: 2px dashed var(--mdb-accent); outline-offset: 3px; }
 .mdb-pool-content {
@@ -153,7 +153,7 @@
 @container mount (min-height: 155px) {
   .mdb-empty-drop::after {
     content: ""; order: -1; width: 132px; height: clamp(64px, 43cqh, 100px);
-    background: url('/blank-prints.svg') center/contain no-repeat;
+    background: url('./blank-prints.svg') center/contain no-repeat;
   }
   .mdb-empty-sub { font-size: 19px; }
 }

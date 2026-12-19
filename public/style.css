@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Zhuque Fangsong';
-  src: url('/fonts/zhuque/zhuque-fangsong-regular.woff2') format('woff2');
+  src: url('./fonts/zhuque/zhuque-fangsong-regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -26,9 +26,9 @@
   --proof-green: #386448;
   --carmine: #ad3342;
   --focus: #185b94;
-  --grain: url('/paper-grain.png');
+  --grain: url('./paper-grain.png');
   /* The same stock at two scales: a fine matte ground and coarser paper sheets. */
-  --fibres: url('/stock.png');
+  --fibres: url('./stock.png');
   --paper-surface: var(--fibres) 0 0 / 452px, var(--grain) 0 0 / 168px;
   --stock: #fcf8eb;
   --mount: #e5ddc9;
@@ -125,7 +125,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 }
 .lib-empty { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--muted); font-size: 12px; }
 .lib-invite { display: flex; flex-direction: column; padding-block: 19px; font: 15px/1.5 var(--font-editorial); }
-.lib-invite::before { content: ""; width: 75px; height: 62px; background: url("/prints.svg") center/contain no-repeat; }
+.lib-invite::before { content: ""; width: 75px; height: 62px; background: url("./prints.svg") center/contain no-repeat; }
 .lib-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px 11px; }
 .asset-entry { position: relative; min-width: 0; }
 .asset-tile { display: block; width: 100%; min-width: 0; text-align: left; cursor: grab; user-select: none; }
@@ -257,6 +257,8 @@ dialog::backdrop { background: #171b185c; }
 .archive-entry em { flex: none; color: var(--muted); font-size: 12px; font-style: normal; }
 #board-picker-status { margin-top: 12px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 #board-picker-status[data-error] { color: var(--carmine); }
+#backup-board { color: var(--nib-ink); border-color: var(--rule); }
+#backup-hint { margin-top: 8px; color: var(--muted); font: 13px/1.6 var(--font); text-wrap: pretty; }
 #context-menu { position: fixed; z-index: 12; min-width: 135px; padding: 4px; border: 1px solid var(--rule); background: var(--stationery); box-shadow: var(--pop-shadow); }
 #context-menu button { display: block; width: 100%; padding: 6px 9px; text-align: left; font-size: 13px; }
 #context-menu button:hover { background: var(--wash); }

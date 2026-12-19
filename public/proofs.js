@@ -51,7 +51,7 @@ function marks(decisions) {
     mark.title = [mode === 'take' ? t('借用', 'Take') : t('避开', 'Avoid'), mark.textContent, detail,
       origin && t('沿用「' + origin + '」', 'Inherited from ' + origin)].filter(Boolean).join(' · ');
     mark.setAttribute('aria-label', mark.title);
-    mark.insertAdjacentHTML('beforeend', '<svg class="decision-ink" aria-hidden="true"><use href="/decision-ink.svg#'+mode+'"></use></svg>');
+    mark.insertAdjacentHTML('beforeend', '<svg class="decision-ink" aria-hidden="true"><use href="./decision-ink.svg#'+mode+'"></use></svg>');
     list.append(mark);
   }
   return list;

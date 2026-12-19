@@ -2,13 +2,23 @@
 
 [English](README.md) / 简体中文
 
+**[直接打开画板](https://hanyilun.github.io/RefPaper/?lang=zh)** · [试改演示画板](https://hanyilun.github.io/RefPaper/?lang=zh&demo=night-shift) · [观看 47 秒演示](https://hanyilun.github.io/RefPaper/tour.mp4) · [查看导出的简报](https://hanyilun.github.io/RefPaper/brief.html)
+
 同一张海报，你可能喜欢它的节奏，却不想借用它的配色。把参考图拖进来，圈出想借用的部分，划掉想避开的部分，再把这些取舍连同原图交给合作者或 AI。
 
-![从资料库拖入海报，圈选节奏、划掉配色，再查看印样](docs/demo.gif)
+[![从主组拉出字体和图案两条分支，圈选与划掉标签，对照印样，再导出图文简报](docs/demo.gif)](https://hanyilun.github.io/RefPaper/tour.mp4)
 
 [查看静态大图](docs/preview.png)
 
-## 启动和语言
+## 网页版
+
+在电脑浏览器里[直接使用](https://hanyilun.github.io/RefPaper/?lang=zh)，无需安装或登录。[打开 Night Shift 演示画板](https://hanyilun.github.io/RefPaper/?lang=zh&demo=night-shift)，可以在自己的浏览器里编辑演示中的三个参考组。再次点开示例会保留你的修改。
+
+每个人有各自的画板。图片和存档留在当前浏览器，分享网址不会把画板发给别人。想给人看成果，可以导出简报。清除网站数据前，请对要保留的画板逐一使用「切换画板 → 下载画板存档 ZIP」。解压后，在本地版打开其中的 `board.json` 即可继续编辑。
+
+网页版支持本地图片、粘贴和允许跨域读取的网页图片。网页限制拖图时，可以复制图片后粘贴。需要直接打开磁盘存档、让 Codex 读写画板或通过本地服务下载图片时，请使用本地版。
+
+## 本地版启动和语言
 
 [下载 ZIP](https://github.com/hanyilun/RefPaper/archive/refs/heads/main.zip) 后先完整解压。在 Windows 中双击 **Start Moodboard.cmd**，会在默认浏览器中打开上次使用的画板。运行需要 Node.js 22 或更新版本，无需安装 npm 依赖。也可以运行 `node server.mjs`，打开 [本机画板](http://127.0.0.1:47321/)，按 Ctrl+C 停止服务。
 

@@ -58,7 +58,7 @@ export function sourceFiles(board) {
   for (const [assetId, label] of referenceLabels(board.cards)) {
     const asset = assets.get(assetId);
     if (!asset) throw new Error(t('部分卡片缺少原图，无法生成完整资料包。', 'Some originals are missing. Restore the files before exporting.'));
-    const extension = asset.url.match(/\.([a-z0-9]+)$/i)?.[1].toLowerCase() || 'img';
+    const extension = asset.format || asset.url.match(/\.([a-z0-9]+)$/i)?.[1].toLowerCase() || 'img';
     const stem =
       Array.from(imageName(asset).replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_'))
         .slice(0, 64)

@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#3c3a39" />
     <title>RefPaper · 参考画板</title>
-    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/style.css" />
-    <link rel="stylesheet" href="/canvas.css" />
-    <link rel="stylesheet" href="/links.css" />
-    <link rel="stylesheet" href="/card-tags.css" />
-    <link rel="stylesheet" href="/group-controls.css" />
-    <link rel="stylesheet" href="/object-editor.css" />
-    <link rel="stylesheet" href="/export-board.css" />
-    <link rel="stylesheet" href="/proofs.css" />
-    <link rel="stylesheet" href="/light-table.css" />
-    <link rel="stylesheet" href="/group-description.css" />
-    <link rel="stylesheet" href="/vocabulary-editor.css" />
-    <link rel="stylesheet" href="/catalog.css" />
-    <link rel="stylesheet" href="/word-study.css" />
-    <link rel="stylesheet" href="/desk.css" />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./canvas.css" />
+    <link rel="stylesheet" href="./links.css" />
+    <link rel="stylesheet" href="./card-tags.css" />
+    <link rel="stylesheet" href="./group-controls.css" />
+    <link rel="stylesheet" href="./object-editor.css" />
+    <link rel="stylesheet" href="./export-board.css" />
+    <link rel="stylesheet" href="./proofs.css" />
+    <link rel="stylesheet" href="./light-table.css" />
+    <link rel="stylesheet" href="./group-description.css" />
+    <link rel="stylesheet" href="./vocabulary-editor.css" />
+    <link rel="stylesheet" href="./catalog.css" />
+    <link rel="stylesheet" href="./word-study.css" />
+    <link rel="stylesheet" href="./desk.css" />
   </head>
   <body>
     <main class="layout">
@@ -30,9 +30,9 @@
             <span class="sr-only">未命名画板</span>切换画板
           </button>
           <nav class="studio-nav" aria-label="查看画板">
-            <button id="edit-mode" aria-pressed="true" aria-controls="viewport" title="自由摆放与标注">画板<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="/decision-ink.svg#take"></use></svg></button>
-            <button id="proof-mode" aria-pressed="false" aria-controls="proofs" title="按组看印样与已选取舍">印样<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="/decision-ink.svg#take"></use></svg></button>
-            <button id="vocabulary" aria-pressed="false" aria-controls="catalog" title="浏览完整词库与参考图" disabled>词库<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="/decision-ink.svg#take"></use></svg></button>
+            <button id="edit-mode" aria-pressed="true" aria-controls="viewport" title="自由摆放与标注">画板<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></button>
+            <button id="proof-mode" aria-pressed="false" aria-controls="proofs" title="按组看印样与已选取舍">印样<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></button>
+            <button id="vocabulary" aria-pressed="false" aria-controls="catalog" title="浏览完整词库与参考图" disabled>词库<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></button>
           </nav>
           <div id="selection-actions" hidden>
             <strong id="selection-count"></strong>
@@ -154,9 +154,9 @@
     <template id="tag-key">
       <div class="tag-key" aria-hidden="true">
         <span>点标签</span>
-        <span class="key-take">借用<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="/decision-ink.svg#take"></use></svg></span>
+        <span class="key-take">借用<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></span>
         <span>再点</span>
-        <span class="key-avoid">避开<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="/decision-ink.svg#avoid"></use></svg></span>
+        <span class="key-avoid">避开<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#avoid"></use></svg></span>
         <span>第三次清除</span>
       </div>
     </template>
@@ -164,7 +164,7 @@
     <div id="context-menu" hidden role="menu"></div>
     <div id="object-editor" hidden></div>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="./app.js"></script>
     <datalist id="board-custom-aspects"></datalist>
   </body>
 </html>
