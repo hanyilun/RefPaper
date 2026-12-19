@@ -1,0 +1,20 @@
+# Local boards, originals, exports and failed-save recovery files
+/data/
+/exports/
+*.html
+*.zip
+/assets/
+*.mdb
+!/public/index.html
+board.json*
+*.bak
+*.tmp
+*.log
+.env*
+*.local
+/node_modules/
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

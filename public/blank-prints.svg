@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 120" fill="none" stroke="#403e34" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="3" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M0 0v4" stroke="#565648" stroke-width="1.15"/></pattern>
+  </defs>
+  <g transform="rotate(-13 67 64)">
+    <path d="M28 36h72v68H27z" stroke="none" fill="url(#hatch)"/>
+    <path d="M26 32 97 31l-1 68-71 1z" fill="#f8f2e2"/>
+    <path d="m31 38 60-1-1 50-60 1z" fill="#cec8b7"/>
+    <path d="M31 59q17-14 30-5t29-2v34l-60 1Z" fill="url(#hatch)" stroke-width=".65"/>
+    <path d="m31 93 19-.6m-18 2.2 13-.7" stroke-width=".7"/>
+  </g>
+  <g transform="rotate(9 88 67)">
+    <path d="m57 24 71-1 1 81-72 2z" fill="url(#hatch)" stroke="none"/>
+    <path d="m52 21 71-2 1 81-71 1Z" fill="#fff9e9" stroke-width="1.4"/>
+    <path d="m58 27 59-1 .6 58-59 1z" fill="#e2e4db" stroke-width=".9"/>
+    <circle cx="95" cy="48" r="11.2" fill="#e55c32" stroke="none"/>
+    <path d="m58.5 67 8-5 4 1 9-4 6 2 2 4 9-1 4 4 10-2 7 1 .1 17-59 1z" fill="#454a40" stroke-width=".7"/>
+    <path d="m59 76q8-2 17 0t16 0 12 1 13-1.5M62 79l11-1m5 1 22 1m8-2 8-.6" stroke="#eee6cf" stroke-width=".8"/>
+    <path d="m58 92 18-.8 4 .9m-17-.5 3 1.4m43-2 8-.4" stroke-width=".85"/>
+  </g>
+  <path d="M80 13c-12 5-16 13-10 18s33-3 34-14C105 5 73 3 66 24s35 11 52-1" stroke="#245693" stroke-width="1.7"/>
+  <path d="m134 21 8-6m-6 12 11 1M33 19l-9-8M29 23l-12-3m19-4-4-10" stroke="#c04326" stroke-width="2"/>
+</svg>

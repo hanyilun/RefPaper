@@ -1,0 +1,154 @@
+/* Facing page of the vocabulary. Keep the margin labels, photographic prints
+   and live links separate from the marks used to indicate board favorites. */
+.word-study {
+  --study-ink: var(--nib-ink);
+  --study-rust: var(--rust-ink);
+  --study-rule: #84705261;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(16px, 1.6vw, 26px) clamp(17px, 1.7vw, 28px) 32px;
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--study-rule) transparent;
+  container: study / inline-size;
+}
+.word-study :is(h3, h4, figure, p) { margin: 0; font-weight: 400; }
+.word-study :is(.study-heading, .study-links, .study-ref-title, .study-groups) {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.word-study .study-heading { justify-content: space-between; align-items: center; }
+.word-study .study-category, .word-study .study-subheading, .word-study .study-ref-title {
+  color: var(--study-rust);
+  letter-spacing: .065em;
+  font: 12px/1.5 var(--font);
+}
+.word-study .study-pin {
+  min-height: 25px;
+  font: 13px/1.5 var(--font);
+  color: var(--study-ink);
+  border-bottom: 1px dotted;
+}
+.word-study .study-title {
+  font: 400 clamp(27px, 10.8cqw, 39px)/1.35 var(--font-editorial);
+  margin-block: 9px 12px;
+  letter-spacing: .045em;
+}
+.word-study .study-title:focus { outline: none; }
+.word-study .study-guide {
+  color: #3a3831;
+  font: 15px/1.82 var(--font-editorial);
+  text-wrap: pretty;
+}
+.word-study .study-links { margin-top: 12px; gap: 3px 13px; }
+.word-study .study-related {
+  color: var(--study-ink);
+  font: 14px/1.7 var(--font-editorial);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #244c645c;
+  text-underline-offset: 4px;
+}
+.word-study .study-refs, .word-study .study-hints {
+  margin-top: 20px;
+  border-top: 1px solid var(--study-rule);
+  padding-top: 14px;
+}
+.word-study .study-ref-title span:first-child { margin-left: auto; }
+.word-study .study-take { color: var(--study-ink); }
+.word-study .study-avoid { color: var(--carmine); }
+.word-study .study-groups {
+  margin-top: 8px;
+  color: var(--ink);
+}
+.word-study .study-group {
+  min-width: 0;
+  font: 14px/1.7 var(--font-editorial);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--study-rule);
+}
+.word-study .study-group span {
+  display: inline-block;
+  margin-right: 8px;
+  font: 11px/1.5 var(--font);
+}
+.word-study .study-empty {
+  font: 13px/1.8 var(--font);
+  color: var(--muted);
+  margin-top: 8px;
+}
+.word-study .study-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 12px;
+}
+.word-study .study-view {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.04;
+  padding: 4px;
+  background: var(--print);
+  box-shadow: var(--paper-shadow);
+  cursor: zoom-in;
+  position: relative;
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.word-study .study-print:nth-child(3n + 1) .study-view { transform: rotate(-1.5deg); }
+.word-study .study-print:nth-child(3n + 2) .study-view { transform: rotate(1deg); }
+.word-study .study-print .study-view:is(:hover, :focus-visible) {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--pop-shadow);
+  z-index: 1;
+}
+.word-study .study-photo {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+  background: #eeeade;
+}
+.word-study .study-caption {
+  display: flex;
+  flex-direction: column;
+  font: 11px/1.6 var(--font);
+}
+.word-study .study-locate {
+  color: var(--ink);
+  width: fit-content;
+  margin-top: 6px;
+  font: 13px/1.45 var(--font-editorial);
+}
+.word-study .study-hint {
+  color: #514c42;
+  font: 13px/1.8 var(--font);
+  margin-top: 9px;
+}
+.word-study .study-context {
+  color: var(--ink);
+  font-weight: 500;
+  margin-right: .85em;
+}
+.word-study :is(.study-pin, .study-locate, .study-group, .study-related):hover {
+  color: var(--vermilion);
+  text-decoration-color: currentColor;
+  border-color: currentColor;
+}
+@container study (max-width: 240px) {
+  .word-study .study-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .word-study .study-guide { font-size: 14px; }
+}
+@container study (min-width: 350px) {
+  .word-study .study-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-study .study-view { transition: none; }
+}

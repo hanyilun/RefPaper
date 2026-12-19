@@ -1,0 +1,17 @@
+{
+  "name": "refpaper",
+  "version": "0.1.0",
+  "description": "A local reference board for visual briefs, built with plain JavaScript.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node moodboard.mjs open",
+    "serve": "node server.mjs",
+    "test": "node --test"
+  },
+  "repository": "github:hanyilun/RefPaper"
+}

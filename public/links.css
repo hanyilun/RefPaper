@@ -1,0 +1,43 @@
+.mdb-wire { color: color-mix(in srgb, #faf3dd 52%, var(--tape)); }
+.mdb-wire.is-active { color: var(--desk-blue); }
+.mdb-connector, .mdb-draft-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--view-px, 1px);
+  stroke-linecap: round;
+}
+.mdb-wire-end {
+  fill: var(--panel);
+  stroke: currentColor;
+  stroke-width: var(--view-px, 1px);
+  r: calc(3 * var(--view-px, 1px));
+}
+.mdb-wire:not(.is-active) .mdb-wire-end:last-child {
+  fill: currentColor;
+  r: calc(2.5 * var(--view-px, 1px));
+}
+.mdb-wire.is-active .mdb-connector { stroke-width: calc(1.4 * var(--view-px, 1px)); }
+.mdb-wire.is-active .mdb-wire-end { r: calc(3.4 * var(--view-px, 1px)); fill: currentColor; }
+.mdb-wire.is-draft, .mdb-draft-frame { color: #ffe3b1; }
+.mdb-draft-frame, .mdb-connector-draft {
+  stroke-dasharray: calc(4 * var(--view-px, 1px)) calc(4 * var(--view-px, 1px));
+}
+.mdb-draft-frame { fill: color-mix(in srgb, var(--group-paper) 60%, transparent); }
+.mdb-child-handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid #78726555;
+  border-radius: 4px;
+  background: transparent;
+  color: #554f45;
+  cursor: crosshair;
+}
+.mdb-child-handle svg { width: 14px; height: 14px; }
+.mdb-child-handle:hover, .mdb-child-handle:focus-visible {
+  color: var(--mdb-ink);
+  border-color: currentColor;
+}
