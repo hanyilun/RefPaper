@@ -1,0 +1,127 @@
+.mdb-pool-header {
+  --title-size: 30px;
+  position: relative;
+  display: grid;
+  grid-template: "heading actions" minmax(0, 1fr) "names names" auto / minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  height: calc(var(--pool-header) - 1px);
+  margin: 0 clamp(16px, 3.1cqw, 26px) 0 clamp(21px, 3.1cqw, 28px);
+  padding: 9px 0 8px;
+  cursor: grab;
+}
+/* A torn strip reaches past the edge without changing the sheet's drag bounds. */
+.mdb-pool-header::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: clamp(70px, 24cqw, 158px); height: clamp(17px, 4.4cqw, 26px);
+  left: 52%; top: 0; transform: translate(-50%, -55%) rotate(-2.6deg);
+  background: var(--tape-surface), var(--tape);
+  opacity: .84;
+  clip-path: polygon(0 0, 43% 3%, 74% 1%, 100% 2%, 98.7% 13%, 99.8% 27%, 98.8% 34%,
+    99.6% 45%, 98.4% 56%, 100% 64%, 98.7% 69%, 99.4% 81%, 98% 90%, 99% 98%, 82% 100%,
+    23% 96%, 1% 100%, 2.3% 90%, .7% 76%, 2% 69%, .7% 61%, 2.1% 44%, 1.2% 36%, 2.2% 25%, .6% 16%, 1.7% 8%);
+}
+.mdb-pool:is([data-tone="slate"], [data-tone="clay"]) .mdb-pool-header::before {
+  left: 59%; transform: translate(-50%, -56%) rotate(2.5deg);
+}
+.mdb-pool[data-level="nested"] .mdb-pool-header::before { width: clamp(56px, 19cqw, 110px); }
+.mdb-group-heading {
+  grid-area: heading;
+  justify-self: start;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  max-width: 100%;
+}
+.mdb-group-heading::before {
+  content: "";
+  position: absolute;
+  right: -.18em;
+  left: -.12em;
+  bottom: .06em;
+  height: .29em;
+  z-index: -1;
+  background: color-mix(in srgb, var(--tape) 34%, transparent);
+  transform: rotate(-1deg);
+  clip-path: polygon(2% 15%, 32% 22%, 67% 10%, 100% 0, 97% 45%, 99% 74%, 55% 90%, 14% 83%, 0 100%);
+  pointer-events: none;
+}
+.mdb-pool[data-level="root"] .mdb-pool-header {
+  --title-size: 36px;
+}
+.mdb-pool[data-level="nested"] .mdb-pool-header {
+  --title-size: 26px;
+}
+.mdb-pool-header:active { cursor: grabbing; }
+.mdb-pool-title {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mdb-ink);
+  font: 420 var(--title-size)/1.24 var(--font-group-title);
+  letter-spacing: .035em;
+  text-align: left;
+  text-overflow: ellipsis;
+  cursor: grab;
+}
+@supports (field-sizing: content) {
+  .mdb-pool-title { field-sizing: content; width: auto; max-width: 100%; min-width: 1em; }
+}
+.mdb-pool-title:focus {
+  outline: 0;
+  box-shadow: 0 1px 0 var(--mdb-accent);
+  cursor: text;
+}
+.mdb-pool-title::placeholder { color: var(--mdb-muted); }
+.mdb-group-actions, .mdb-group-meta { display: flex; align-items: baseline; }
+.mdb-group-actions { grid-area: actions; justify-self: end; gap: 12px; }
+.mdb-group-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 1px;
+  width: auto;
+  height: clamp(23px, calc(20 * var(--view-px, 1px)), 36px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mdb-muted);
+  font: 400 12px/20px var(--font);
+  white-space: nowrap;
+}
+.mdb-group-actions .mdb-child-handle { color: var(--branch-ink); font-weight: 600; }
+.mdb-group-actions .mdb-group-add-image { color: var(--branch-ink); font-weight: 500; }
+.mdb-group-actions button:hover { color: var(--mdb-ink); text-decoration: underline; }
+.mdb-group-actions .mdb-group-delete:hover { color: var(--mdb-red); }
+.mdb-group-meta { grid-area: names; gap: 12px; color: var(--mdb-muted); font: 12px/20px var(--font); }
+.mdb-group-meta > span { padding-right: 12px; border-right: 1px solid var(--rule); line-height: 1; }
+.mdb-group-meta button { color: var(--branch-ink); font: inherit; padding: 0; }
+.mdb-group-meta button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mdb-pool > .mdb-pool-resize { opacity: 1; }
+
+@container reference-group (max-width: 486px) {
+  .mdb-group-actions { gap: 7px; }
+  .mdb-group-meta { gap: 8px; }
+  .mdb-pool-title { font-size: min(var(--title-size), 28px); }
+}
+@container reference-group (max-width: 345px) {
+  .mdb-pool-header {
+    grid-template: "heading" minmax(0, 1fr) "names" 18px "actions" 21px / minmax(0, 1fr);
+    margin: 0 9px 0 15px;
+    padding: 6px 0 2px;
+  }
+  .mdb-pool-header::before { height: 14px; }
+  .mdb-pool-title { font-size: 23px; }
+  .mdb-group-actions { justify-self: end; }
+  .mdb-group-actions button { height: 21px; }
+  .mdb-group-meta { gap: 4px; }
+  .mdb-group-meta button { padding: 0; font-size: 11px; line-height: 18px; }
+  .mdb-group-meta > span { padding: 0; border: 0; margin: 0; font-size: 10px; }
+}

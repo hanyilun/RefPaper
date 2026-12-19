@@ -1,0 +1,85 @@
+.mdb-pool-footer { display: grid; align-items: start; }
+.mdb-description { min-width: 0; display: grid; grid-template-rows: var(--pool-tag-heading) minmax(0, 1fr); }
+.mdb-description .mdb-pool-tag-heading::after { order: 1; }
+.group-note-add { order: 2; font: 12px/1.6 var(--font); letter-spacing: normal; }
+.group-note-list, .group-note-refs {
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--branch-ink) 32%, transparent) transparent;
+}
+.group-note-list { padding: 0 4px 0 10px; }
+.group-note-empty, .group-note-text {
+  width: 100%; text-align: left; overflow-wrap: anywhere; white-space: pre-wrap;
+  color: #294d65; font: 16px/24px 'Zhuque Fangsong', var(--font-editorial);
+  background: repeating-linear-gradient(transparent 0 23px, #3c545f26 23px 24px);
+}
+.group-note-empty { margin-top: 5px; color: var(--mdb-muted); font-size: 14px; }
+.group-note {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  padding: 4px 0 6px; gap: 3px 12px;
+}
+.group-note-text { grid-column: 1 / -1; text-wrap: balance; cursor: text; }
+.group-note-text:hover { background-color: #fff9e740; }
+.group-note-refs { display: flex; gap: 11px; white-space: nowrap; }
+.group-note-refs button { flex: none; font: 13px/20px var(--font-pen); color: var(--branch-ink); }
+.group-note-adopt { font: 11px/22px var(--font); color: var(--mdb-muted); }
+.group-note-adopt[aria-pressed=true] { color: var(--proof-green); }
+.group-note-refs button:hover, .group-note-add:hover, .group-note-adopt:hover { text-decoration: underline; text-underline-offset: 3px; }
+.group-note-empty:hover { color: var(--mdb-accent); }
+
+.description-dialog {
+  width: min(544px, 94vw);
+  padding: 21px 25px;
+  max-height: 92dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: var(--stationery);
+  color: var(--ink);
+  border: none;
+  box-shadow: var(--pop-shadow);
+}
+.description-heading, .description-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.description-heading h2 { font: 400 22px/1.45 var(--font-editorial); letter-spacing: .05em; }
+.description-heading span { color: var(--muted); font-size: 12px; }
+.description-heading button { margin-left: auto; padding: 5px; }
+.description-strip {
+  display: flex; align-items: baseline; gap: 10px; margin: 2px 0 10px; padding: 4px 2px;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.description-strip > * { flex: none; color: var(--branch-ink, #91402b); text-align: center; font: 14px/1.65 var(--font-pen); }
+.description-strip img {
+  display: block; width: auto; height: 66px; max-width: 110px; object-fit: contain;
+  border: 3px solid var(--print); background: var(--print); box-shadow: var(--paper-shadow);
+}
+.description-strip button[aria-pressed=false] { color: var(--muted); }
+.description-form textarea {
+  display: block; width: 100%; resize: vertical; margin: 0; padding: 0 2px;
+  min-height: 88px; height: 88px; max-height: 45vh;
+  outline: none; border: 0; border-radius: 0;
+  font: 400 18px/29px 'Zhuque Fangsong', var(--font-editorial);
+  color: var(--nib-ink); background: repeating-linear-gradient(transparent 0 28px,#38638335 28px 29px);
+}
+.description-form textarea::placeholder { color: #746e62; }
+.description-error { color: var(--carmine); }
+.description-footer { margin-top: 16px; font-size: 13px; }
+.description-footer label { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.description-footer input { margin: 0; accent-color: var(--proof-green); }
+.description-footer button:hover, .description-heading button:hover { text-decoration: underline; }
+.description-footer .primary { padding-inline: 16px; }
+
+.description-heading { margin-bottom: 16px; }
+.description-heading span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; min-width: 0; flex: 1; }
+.description-count { margin-top: 14px; font: 12px var(--font); color: var(--muted); }
+.description-strip button { font-size: 13px; }
+.description-strip button[aria-pressed=true] img { outline: 2px solid var(--vermilion); outline-offset: -2px; }
+.description-strip button[aria-pressed=true] { color: var(--vermilion); }
+.description-strip button:hover img { box-shadow: 0 0 0 1px var(--ink); }
+.description-error { font-size: 13px; }
+@media (max-width: 600px) {
+  .description-dialog { padding: 12px; }
+  .description-heading { gap: 5px; }
+}
+
+:lang(en) :is(.group-note-text, .group-note-empty, .description-dialog textarea) {
+  font-family: var(--font-editorial);
+}
+:lang(en) .description-dialog footer { flex-wrap: wrap; }

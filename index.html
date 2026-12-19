@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3c3a39" />
+    <title>RefPaper · 参考画板</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./canvas.css" />
+    <link rel="stylesheet" href="./links.css" />
+    <link rel="stylesheet" href="./card-tags.css" />
+    <link rel="stylesheet" href="./group-controls.css" />
+    <link rel="stylesheet" href="./object-editor.css" />
+    <link rel="stylesheet" href="./export-board.css" />
+    <link rel="stylesheet" href="./proofs.css" />
+    <link rel="stylesheet" href="./light-table.css" />
+    <link rel="stylesheet" href="./group-description.css" />
+    <link rel="stylesheet" href="./vocabulary-editor.css" />
+    <link rel="stylesheet" href="./catalog.css" />
+    <link rel="stylesheet" href="./word-study.css" />
+    <link rel="stylesheet" href="./desk.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="studio" aria-label="画板">
+        <div class="studio-head">
+          <h1 class="sr-only">参考画板</h1>
+          <button id="board-name" class="switch-board" title="新建或打开画板、查看保存状态、纸页归位" aria-haspopup="dialog" aria-controls="boards-dialog">
+            <span class="sr-only">未命名画板</span>切换画板
+          </button>
+          <nav class="studio-nav" aria-label="查看画板">
+            <button id="edit-mode" aria-pressed="true" aria-controls="viewport" title="自由摆放与标注">画板<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></button>
+            <button id="proof-mode" aria-pressed="false" aria-controls="proofs" title="按组看印样与已选取舍">印样<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></button>
+            <button id="vocabulary" aria-pressed="false" aria-controls="catalog" title="浏览完整词库与参考图" disabled>词库<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></button>
+          </nav>
+          <div id="selection-actions" hidden>
+            <strong id="selection-count"></strong>
+            <button id="selection-description" class="plain" hidden title="在组说明中引用选中的图片">写组说明</button>
+            <button id="selection-note" class="plain" hidden title="把相同的备注分别写到每张图下面">逐张备注</button>
+            <button id="selection-delete" class="plain danger-text">删除</button>
+          </div>
+          <span id="sync-alert" role="status" hidden></span>
+          <button id="language" lang="en" title="Switch to English" aria-label="Switch to English">EN</button>
+          <button id="light-table" title="查看原图，选中多张并排比较（空格）" aria-keyshortcuts="Space" aria-haspopup="dialog">灯箱</button>
+          <button id="export-board" class="export-button" title="预览和下载含图的 HTML 创作简报" aria-label="导出创作简报">
+            导出简报
+          </button>
+        </div>
+        <div class="canvas-container">
+          <div id="viewport" tabindex="0" aria-label="自由画布，可拖放图片"></div>
+          <div id="empty-actions" role="group" aria-label="开始创作" hidden>
+            <button id="new-group" type="button">＋ 新建参考组</button>
+            <button id="new-images" type="button">＋ 添加图片</button>
+          </div>
+          <aside class="desk-paper" id="brief-paper" aria-label="创作设定">
+            <header class="paper-head">
+              <h2 class="paper-grip" tabindex="0">创作设定</h2>
+              <button class="paper-fold" type="button" aria-controls="board-settings" aria-expanded="true"><i data-icon="down"></i></button>
+            </header>
+            <section id="board-settings" aria-label="全局设置">
+              <label class="sr-only" for="field-board-name">画板名称</label>
+              <input id="field-board-name" maxlength="240" autocomplete="off" placeholder="未命名画板" disabled />
+              <div class="board-brief-fields">
+                <div class="brief-field">
+                  <label class="field-label" for="field-goal">创作目标</label>
+                  <textarea id="field-goal" rows="1" maxlength="10000" placeholder="这次想做什么？" disabled></textarea>
+                </div>
+                <div class="brief-field">
+                  <label class="field-label" for="field-direction">整体方向</label>
+                  <textarea id="field-direction" rows="1" maxlength="10000" placeholder="希望作品传达什么感觉？" disabled></textarea>
+                </div>
+                <div class="brief-field">
+                  <label class="field-label" for="field-constraints">全局约束</label>
+                  <textarea id="field-constraints" rows="1" maxlength="10000" placeholder="必须保留或避开的内容" disabled></textarea>
+                </div>
+              </div>
+            </section>
+          </aside>
+          <aside class="desk-paper" id="library-paper" aria-label="图片资料库">
+            <header class="paper-head">
+              <h2 class="paper-grip" tabindex="0">资料库<span class="counter" id="asset-count">0</span></h2>
+              <button class="plain" type="button" id="import-assets" aria-label="导入图片" title="导入图片">＋ 导入</button>
+              <button class="paper-fold" type="button" id="library-toggle" aria-controls="library" aria-expanded="true"><i data-icon="down"></i></button>
+            </header>
+            <div id="library" class="library">
+              <label class="search">
+                <i data-icon="search"></i><input id="asset-search" type="search" placeholder="搜索图片" autocomplete="off" aria-label="搜索资料库" />
+              </label>
+              <div class="library-scroll">
+                <div id="asset-grid"></div>
+              </div>
+            </div>
+          </aside>
+          <aside class="desk-paper" id="context-paper" aria-label="创作语境">
+            <header class="paper-head">
+              <h2 class="paper-grip" tabindex="0">创作语境</h2>
+              <button class="ctx-default" type="button" aria-pressed="false" title="回到通用选词">通用</button>
+              <button class="paper-fold" type="button" aria-controls="context-picker" aria-expanded="true"><i data-icon="down"></i></button>
+            </header>
+            <div id="context-picker"></div>
+          </aside>
+          <section id="catalog" aria-label="标签词库" tabindex="-1" hidden></section>
+          <div id="proofs" role="region" tabindex="0" aria-label="分组印样" hidden></div>
+        </div>
+        <footer class="studio-foot">
+          <span class="proof-tip">点照片看原图　·　Shift 多选后按空格并排　·　点图号回到卡片</span>
+          <div class="zoom-dock" role="group" aria-label="画布缩放">
+            <button id="zoom-out" class="icon-btn" aria-label="缩小" title="缩小">−</button>
+            <button id="zoom-value" title="回到初始视图">100%</button>
+            <button id="zoom-in" class="icon-btn" aria-label="放大" title="放大">＋</button>
+            <button id="zoom-fit" title="适应画布">适应画布</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+    <dialog id="boards-dialog" aria-labelledby="boards-title">
+      <div class="dialog-head">
+        <div><i data-icon="board"></i><h2 id="boards-title">我的画板</h2></div>
+        <button type="button" id="close-boards" class="icon-btn" aria-label="关闭画板列表"><i data-icon="close"></i></button>
+      </div>
+      <fieldset id="board-picker-fields">
+        <div class="board-overview">
+          <div>
+            <span id="board-count"></span>
+            <span id="sync" role="status" data-state="busy">正在连接</span>
+          </div>
+          <button id="desk-reset" type="button" title="返回画板，恢复所有纸页的位置和展开状态">纸页归位</button>
+        </div>
+        <form id="new-board-form">
+          <label for="new-board-name">新建画板</label>
+          <div class="archive-input-row">
+            <input id="new-board-name" maxlength="240" placeholder="画板名称（可留空）" autocomplete="off" />
+            <button type="submit" class="primary"><i data-icon="plus"></i>新建</button>
+          </div>
+        </form>
+        <section aria-labelledby="recent-boards-title">
+          <h3 id="recent-boards-title">最近打开</h3>
+          <div id="recent-boards"></div>
+        </section>
+        <form id="open-board-form">
+          <div class="archive-row-head">
+            <label for="archive-path">打开其他存档</label>
+            <button type="button" class="subtle-btn" id="browse-board">选择 board.json 文件…</button>
+          </div>
+          <div class="archive-input-row">
+            <input id="archive-path" placeholder="粘贴存档文件夹或 board.json 的路径" autocomplete="off" spellcheck="false" required />
+            <button type="submit" class="subtle-btn">打开</button>
+          </div>
+        </form>
+      </fieldset>
+      <p id="board-picker-status" role="status" hidden></p>
+    </dialog>
+    <template id="tag-key">
+      <div class="tag-key" aria-hidden="true">
+        <span>点标签</span>
+        <span class="key-take">借用<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#take"></use></svg></span>
+        <span>再点</span>
+        <span class="key-avoid">避开<svg class="decision-ink" aria-hidden="true" focusable="false"><use href="./decision-ink.svg#avoid"></use></svg></span>
+        <span>第三次清除</span>
+      </div>
+    </template>
+    <input id="files" type="file" accept="image/*" multiple hidden />
+    <div id="context-menu" hidden role="menu"></div>
+    <div id="object-editor" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="./app.js"></script>
+    <datalist id="board-custom-aspects"></datalist>
+  </body>
+</html>

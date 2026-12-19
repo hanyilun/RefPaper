@@ -1,0 +1,360 @@
+.mdb-viewport {
+  --mdb-ink: #252c26;
+  --mdb-muted: #524f46;
+  --mdb-accent: var(--focus);
+  --mdb-red: var(--carmine);
+  --mdb-rule: #c3bda9;
+  --group-paper: var(--mount);
+  --card-paper: #fdf9ee;
+  --branch-ink: #a33720;
+  --tape: #d45230;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+  color: var(--mdb-ink);
+  font-family: var(--font);
+  background: transparent;
+}
+.mdb-viewport [data-tone="slate"] { --branch-ink: #385f7b; --tape: #5684a1; }
+.mdb-viewport [data-tone="ochre"] { --branch-ink: #855916; --tape: #d6a138; }
+.mdb-viewport [data-tone="clay"]  { --branch-ink: #a64630; --tape: #cc6148; }
+.mdb-viewport [data-tone="lilac"] { --branch-ink: #754a6a; --tape: #a5748d; }
+.mdb-viewport [data-tone="olive"] { --branch-ink: #445f39; --tape: #799266; }
+.mdb-world, .mdb-pools { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; }
+.mdb-world { transform-origin: 0 0; }
+.mdb-viewport.is-panning, .mdb-viewport.is-panning * { cursor: grabbing; }
+.mdb-viewport [hidden] { display: none !important; }
+.mdb-marquee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  border: 1px solid #79afe7;
+  background: #659ad835;
+  pointer-events: none;
+}
+.mdb-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.mdb-pool {
+  position: absolute;
+  top: 0;
+  left: 0;
+  container: reference-group / inline-size;
+  isolation: isolate;
+  /* An unpainted border keeps the stored coordinates and hit targets intact. */
+  border: 1px solid transparent;
+  --group-paper: color-mix(in srgb, #e7e5d9 93%, var(--tape));
+  color: var(--mdb-ink);
+  box-shadow: var(--sheet-shadow);
+}
+.mdb-pool-sheet {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -1px;
+  background: var(--paper-surface), var(--group-paper);
+  box-shadow: inset 1px 1px #fffbee8c, inset -1px -2px #a7987829;
+  /* Two punches in the binding margin show the actual surface underneath. */
+  --punch: transparent 3.8px, #000 4.6px;
+  mask: radial-gradient(circle at 11px 34%, var(--punch)), radial-gradient(circle at 11px 66%, var(--punch));
+  mask-composite: intersect;
+  clip-path: polygon(0 1px, 21% 0, 77% 1px, 100% 0, calc(100% - 1px) 64%,
+    100% calc(100% - 2px), 85% 100%, 34% calc(100% - 1px), 2px 100%, 0 75%, 1px 22%);
+}
+.mdb-pool[data-level="root"] { --group-paper: var(--mount); }
+.mdb-pool.is-selected::before, .mdb-pool.is-selected::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: clamp(10px, calc(9 * var(--view-px)), 26px);
+  height: clamp(10px, calc(9 * var(--view-px)), 26px);
+  border: 0 solid var(--mdb-accent);
+  pointer-events: none;
+}
+.mdb-pool.is-selected::before {
+  top: -1px; left: -1px;
+  border-top-width: max(2px, calc(1.5 * var(--view-px)));
+  border-left-width: max(2px, calc(1.5 * var(--view-px)));
+}
+.mdb-pool.is-selected::after {
+  bottom: -1px; right: -1px;
+  border-bottom-width: max(2px, calc(1.5 * var(--view-px)));
+  border-right-width: max(2px, calc(1.5 * var(--view-px)));
+}
+.mdb-card.is-selected, .mdb-card:focus-visible { outline: none; }
+.mdb-card.is-selected::after, .mdb-card:focus-visible::after {
+  inset: -10px -8px;
+  z-index: 3;
+  background: url('./selected-print.svg') center/100% 100% no-repeat;
+}
+.mdb-pool.is-drop { outline: 2px dashed var(--mdb-accent); outline-offset: 3px; }
+.mdb-pool-content {
+  container: mount / size;
+  position: absolute;
+  inset: calc(var(--pool-header) - 1px) 0 calc(var(--pool-footer) - 1px);
+  overflow: clip;
+  overflow-clip-margin: 12px;
+}
+.mdb-pool-footer {
+  position: absolute;
+  inset: auto var(--pool-tag-inset) var(--pool-tag-bottom);
+}
+.mdb-pool-tag-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--pool-tag-heading);
+  padding-inline-start: 10px;
+  color: var(--branch-ink);
+  font: 450 14px/1.25 var(--font-editorial);
+  letter-spacing: .06em;
+}
+.mdb-pool-tag-heading::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid color-mix(in srgb, var(--branch-ink) 48%, transparent);
+}
+.mdb-empty-drop {
+  position: absolute;
+  inset: 4px 20px 6px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: #343f39;
+  pointer-events: none;
+}
+.is-drop .mdb-empty-drop { color: var(--mdb-accent); background: #faffff99; }
+.mdb-empty-sub { font: 450 16px/1.5 var(--font-editorial); letter-spacing: .08em; }
+.mdb-empty-paste { display: none; font-size: 12px; color: #666359; }
+.mdb-empty-drop .ic { width: 21px; height: 21px; stroke-width: 1.15; color: var(--branch-ink); }
+@container mount (min-height: 110px) {
+  .mdb-empty-drop { flex-direction: column; gap: 5px; }
+  .mdb-empty-drop .ic { display: none; }
+  .mdb-empty-paste { display: block; }
+  .mdb-empty-drop::before {
+    content: ""; position: absolute; inset: 4px 7px; pointer-events: none;
+    --edge: linear-gradient(#625a478f,#625a478f);
+    background: var(--edge) left top, var(--edge) left top, var(--edge) right top, var(--edge) right top,
+      var(--edge) left bottom, var(--edge) left bottom, var(--edge) right bottom, var(--edge) right bottom;
+    background-repeat: no-repeat; background-size: 20px 1px,1px 20px;
+  }
+}
+@container mount (min-height: 155px) {
+  .mdb-empty-drop::after {
+    content: ""; order: -1; width: 132px; height: clamp(64px, 43cqh, 100px);
+    background: url('./blank-prints.svg') center/contain no-repeat;
+  }
+  .mdb-empty-sub { font-size: 19px; }
+}
+.mdb-pool-resize {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  cursor: nwse-resize;
+}
+.mdb-pool-resize::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--mdb-rule);
+  border-width: 0 1px 1px 0;
+}
+.mdb-pool-resize:hover::after { border-color: var(--mdb-accent); }
+
+.mdb-card-layer { position: absolute; inset: 0; pointer-events: none; }
+.mdb-pool.is-located { z-index: 1; }
+.mdb-card.is-located { z-index: 2147483647 !important; }
+.mdb-card {
+  --angle: -.65deg;
+  --tab-x: 14%;
+  --tab-ink: #392d21;
+  --tab-color: #f0d9a6;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  grid-template: "print" auto "caption" auto "notes" auto "controls" auto / minmax(0, 1fr);
+  isolation: isolate;
+  pointer-events: auto;
+  cursor: grab;
+}
+.mdb-card:nth-child(4n+2) { --angle: .53deg; --tab-x: 26%; --tab-color: #f6e4c0; }
+.mdb-card:nth-child(4n+3) { --angle: -.32deg; --tab-x: 43%; --tab-color: #f3e0b5; }
+.mdb-card:nth-child(4n+4) { --angle: .84deg; --tab-x: 19%; --tab-color: #efdbaf; }
+.mdb-card.is-selected { --tab-ink: #431d10; --tab-color: #fc895c; }
+.mdb-card.is-related:not(.is-selected) .mdb-card-mount {
+  outline: clamp(2px, calc(2 * var(--view-px)), 8px) solid var(--vermilion);
+  outline-offset: var(--view-px);
+}
+.mdb-card.is-related:not(.is-selected) { --tab-color: #ff996a; }
+/* Only the photographic print tilts. Keep the annotations and drag handles
+   square to the canvas, and the complete image inside the stored frame. */
+.mdb-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-surface), var(--card-paper);
+  box-shadow: 0 1px 1px #40342254, 1px 4px 4px -2px #3a321f45, 2px 10px 12px -5px #402e162d;
+  pointer-events: none;
+}
+.mdb-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mdb-card:hover::before { box-shadow: 0 1px 2px #372a1636, 1px 5px 5px -2px #34291747, 3px 11px 14px -4px #34281944; }
+.mdb-card-mount {
+  grid-area: print; background: var(--print);
+  box-shadow: var(--paper-shadow);
+}
+.mdb-card:not(.is-large) .mdb-card-mount { rotate: var(--angle); }
+.mdb-card-tags { grid-area: controls; }
+.mdb-card-photo {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  margin: 0 auto;
+  line-height: 0;
+}
+.mdb-card-photo img {
+  width: max(94%, calc(100% - 12px));
+  height: max(94%, calc(100% - 12px));
+  min-width: 0;
+  min-height: 0;
+  display: block;
+  object-fit: contain;
+}
+.mdb-card-caption {
+  grid-area: caption;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content 22px;
+  align-items: center;
+  column-gap: 6px;
+  height: 32px;
+  padding: 0 7px 0 10px;
+}
+.mdb-card-caption:has(.mdb-card-name[hidden])::before {
+  content: ''; grid-column: 2; grid-row: 1; border-bottom: 1px dotted #76695563;
+}
+.mdb-card-caption > .mdb-tag-handle { grid-area: 1 / 1; }
+.mdb-card-number {
+  position: absolute; z-index: 4; top: -14px; left: var(--tab-x);
+  min-width: 57px; padding: 0 11px; color: var(--tab-ink);
+  font: 400 16px/21px var(--font-pen);
+  text-align: center;
+  white-space: nowrap;
+  rotate: calc(-1deg + 3.6 * var(--angle));
+  cursor: grab;
+}
+.mdb-card-number::first-letter { font-size: 12px; }
+.mdb-card-number::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--tape-surface), var(--tab-color); opacity: .94;
+  clip-path: polygon(0 2%,45% 0,99% 1%,98% 18%,100% 40%,97% 48%,99% 89%,98% 99%,40% 97%,1% 100%,3% 84%,0 75%,2% 55%,0 42%,2% 24%);
+}
+.mdb-card-name {
+  grid-column: 2;
+  display: grid;
+  align-content: safe center;
+  min-width: 0;
+  height: 32px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color: var(--mdb-ink);
+  font: 400 13px/15px var(--font-editorial);
+}
+/* Measure whole lines, not the CJK font's extra descent, for the scroll area. */
+.mdb-card-name > span { padding-block: 1px; overflow: clip; }
+.mdb-caption-action, .mdb-card-menu {
+  color: var(--mdb-muted);
+}
+.mdb-caption-action {
+  grid-column: 3;
+  min-height: 24px;
+  padding: 0 1px;
+  font: 400 11px/18px var(--font);
+}
+.mdb-card-menu { grid-column: 4; display: grid; place-items: center; width: 22px; height: 24px; padding: 0; }
+.mdb-card-menu svg { width: 15px; height: 15px; }
+.mdb-card-menu:hover, .mdb-caption-action:hover { color: var(--mdb-accent); }
+.mdb-card-resize {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: clamp(20px, calc(20 * var(--view-px)), 40px);
+  height: clamp(20px, calc(20 * var(--view-px)), 40px);
+  max-width: 40%;
+  max-height: 40%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: nwse-resize;
+}
+.mdb-card-resize::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--mdb-accent);
+  border-bottom: 2px solid var(--mdb-accent);
+  background: #fffef7c9;
+}
+.mdb-card:hover .mdb-card-resize, .mdb-card.is-selected .mdb-card-resize,
+.mdb-card:focus-within .mdb-card-resize { display: block; }
+.mdb-card-meta {
+  grid-area: notes;
+  position: relative;
+  max-height: 82px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 0;
+  padding: 0 8px 11px 12px;
+}
+.mdb-note {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+  align-items: flex-start;
+  padding: 1px 0;
+  color: var(--mdb-ink);
+  font: 400 13px/19px var(--font-editorial);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.mdb-note:hover, .mdb-note:focus-visible { color: var(--mdb-accent); }
+.mdb-note span { min-width: 0; white-space: pre-line; }
+.mdb-note-clue { display: block; color: var(--mdb-muted); font: 400 12px/18px var(--font); white-space: pre-line; }
+.mdb-note.is-adopted { color: var(--proof-green); }
+.mdb-note svg { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 3px; }
+
+:lang(en) .mdb-card-number { font-size: 13px; padding-inline: 8px; }
+:lang(en) .mdb-card-number::first-letter { font-size: inherit; }
+:lang(en) .mdb-pool-tag-heading { letter-spacing: .025em; }
+:lang(en) .mdb-empty-sub { letter-spacing: .02em; }
