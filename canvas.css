@@ -157,6 +157,36 @@
   }
   .mdb-empty-sub { font-size: 19px; }
 }
+.mdb-board-intro { display: none; }
+@container mount (min-width: 510px) and (min-height: 98px) {
+  .mdb-empty-drop.is-first-group {
+    flex-flow: row wrap;
+    align-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .is-first-group .mdb-board-intro {
+    display: block;
+    flex-basis: 100%;
+    color: var(--mdb-ink);
+    font: 14px/1.6 var(--font);
+  }
+  .mdb-intro-title {
+    display: block;
+    margin-bottom: 4px;
+    font: 450 23px/1.25 var(--font-editorial);
+  }
+  .mdb-board-intro .key-take, .mdb-board-intro .key-avoid {
+    display: inline-block;
+    padding-inline: 2px;
+  }
+  .mdb-board-intro .key-take { margin-inline: 3px; }
+  .mdb-board-intro .key-take .decision-ink { inset: -8% -6%; width: 112%; height: 116%; }
+  .mdb-empty-drop.is-first-group::after { flex-basis: 100%; height: 51px; }
+  .mdb-empty-drop.is-first-group .ic { display: none; }
+  .is-first-group .mdb-empty-sub { color: var(--branch-ink); font: 14px/1.4 var(--font); }
+  .is-first-group .mdb-empty-paste { display: inline; }
+}
 .mdb-pool-resize {
   position: absolute;
   right: 1px;
