@@ -1,10 +1,14 @@
 # RefPaper · 参考画板
 
+**把参考图变成一份创作简报，让合作者和 AI 看懂你为什么选这张图、想借用什么、想避开什么。**
+
 [English](README.md) / 简体中文
 
-**[直接打开画板](https://hanyilun.github.io/RefPaper/?lang=zh)** · [试改演示画板](https://hanyilun.github.io/RefPaper/?lang=zh&demo=night-shift) · [观看 47 秒演示](https://hanyilun.github.io/RefPaper/tour.mp4) · [查看导出的简报](https://hanyilun.github.io/RefPaper/brief.html)
+> 「这些圆点忽大忽小，像在打拍子。这个节奏我想留着，颜色换一套。」
 
-同一张海报，你可能喜欢它的节奏，却不想借用它的配色。把参考图拖进来，圈出想借用的部分，划掉想避开的部分，再把这些取舍连同原图交给合作者或 AI。
+在演示里的《Pulse》海报上，圈出「节奏与重复」，划掉「配色」，再把这句话写进备注。你可以给整组图定下共同方向，也可以为某张图单独标注。导出的简报保留分组，每张原图旁边都写着你的取舍。
+
+**[直接打开画板](https://hanyilun.github.io/RefPaper/?lang=zh)** · [试改演示画板](https://hanyilun.github.io/RefPaper/?lang=zh&demo=night-shift) · [观看 54 秒演示](https://hanyilun.github.io/RefPaper/tour.mp4) · [查看导出的简报](https://hanyilun.github.io/RefPaper/brief.html)
 
 [![从主组拉出字体和图案两条分支，圈选与划掉标签，对照印样，再导出图文简报](docs/demo.gif)](https://hanyilun.github.io/RefPaper/tour.mp4)
 

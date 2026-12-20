@@ -64,6 +64,21 @@ function svgElement(name, attrs) {
   return el;
 }
 
+function boardIntro() {
+  const intro = node('div', 'mdb-board-intro');
+  const mark = (mode, word) => {
+    const label = node('span', 'key-' + mode, word);
+    const ink = svgElement('svg', { class: 'decision-ink', 'aria-hidden': 'true' });
+    ink.append(svgElement('use', { href: './decision-ink.svg#' + mode }));
+    label.append(ink);
+    return label;
+  };
+  intro.append(node('span', 'mdb-intro-title', t('把参考图变成一份创作简报', 'Turn references into a visual brief.')),
+    t('让合作者和 AI 看懂你想', 'Show collaborators and AI what to '),
+    mark('take', t('借用', 'borrow')), t('什么，想', ' and what to '), mark('avoid', t('避开', 'avoid')), t('什么。', '.'));
+  return intro;
+}
+
 function clamp(value, lo, hi) { return Math.max(lo, Math.min(value, Math.max(lo, hi))); }
 function rounded(n) { return Math.round(n * 100) / 100; }
 function place(el, x, y) { el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
@@ -365,6 +380,7 @@ export function createCanvas({ browser, viewport, getWorkspace, mutate, onSelect
     drop.innerHTML = icon('image-plus');
     drop.append(node('span', 'mdb-empty-sub', t('拖入参考图', 'Drop images here')));
     drop.append(node('span', 'mdb-empty-paste', t('也可以按 Ctrl + V 粘贴', 'or paste with Ctrl + V')));
+    if (id === 'root') drop.prepend(boardIntro());
     const cards = node('div', 'mdb-card-layer');
     content.append(drop, cards);
     const tags = makeTags('pool', id);
@@ -505,6 +521,7 @@ export function createCanvas({ browser, viewport, getWorkspace, mutate, onSelect
       v.el.style.setProperty('--pool-footer', layout.height + 'px');
       v.el.setAttribute('aria-label', t('参考组 ', 'Group ') + (p.title || t('未命名组', 'Untitled group')));
       v.drop.hidden = counts.has(p.id);
+      v.drop.classList.toggle('is-first-group', p.id === 'root' && doc.pools.length === 1 && !doc.cards.length && !notes.length && !p.title);
     }
     const assets = new Map(doc.assets.map(asset => [asset.id, asset]));
     for (const c of doc.cards) {

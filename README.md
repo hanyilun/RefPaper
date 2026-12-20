@@ -1,10 +1,14 @@
 # RefPaper
 
+**Turn reference images into a visual brief that shows collaborators and AI what to borrow from each image and what to avoid.**
+
 English / [简体中文](README.zh-CN.md)
 
-**[Open RefPaper](https://hanyilun.github.io/RefPaper/)** · [Try the editable example](https://hanyilun.github.io/RefPaper/?demo=night-shift) · [Watch the 47-second tour](https://hanyilun.github.io/RefPaper/tour.mp4) · [Read the finished brief](https://hanyilun.github.io/RefPaper/brief.html)
+> “The dots grow and shrink like a heartbeat. Let’s keep that rhythm and change the colors.”
 
-You might love the rhythm of a poster and want nothing to do with its colors. RefPaper lets you circle **Rhythm**, cross out **Palette**, and hand those choices to a collaborator or an AI alongside the original images.
+On the *Pulse* poster in the demo, circle **Rhythm** and cross out **Palette**. You can set a shared direction for a whole group and make exceptions for individual images. The exported brief keeps the groups intact and puts each choice beside the original image.
+
+**[Open RefPaper](https://hanyilun.github.io/RefPaper/)** · [Try the editable example](https://hanyilun.github.io/RefPaper/?demo=night-shift) · [Watch the 54-second tour](https://hanyilun.github.io/RefPaper/tour.mp4) · [Read the finished brief](https://hanyilun.github.io/RefPaper/brief.html)
 
 [![Two branches grow from a jazz poster study. The designer groups references, marks choices, compares proofs and exports a brief.](docs/demo.gif)](https://hanyilun.github.io/RefPaper/tour.mp4)
 
